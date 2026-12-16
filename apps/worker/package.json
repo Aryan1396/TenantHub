@@ -1,0 +1,26 @@
+{
+  "name": "@tenanthub/worker",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "dev": "tsx watch src/main.ts",
+    "start": "node dist/main.js",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "lint": "eslint src"
+  },
+  "dependencies": {
+    "@tenanthub/config": "workspace:*",
+    "@tenanthub/database": "workspace:*",
+    "@tenanthub/logger": "workspace:*",
+    "bullmq": "^5.34.3",
+    "ioredis": "^5.4.2",
+    "nodemailer": "^6.9.16"
+  },
+  "devDependencies": {
+    "@types/nodemailer": "^6.4.17",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2"
+  }
+}
