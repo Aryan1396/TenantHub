@@ -46,9 +46,10 @@ jobs:
           DATABASE_URL: postgresql://tenanthub_owner:tenanthub_owner_dev_pw@localhost:5432/tenanthub?schema=public
           DATABASE_OWNER_URL: postgresql://tenanthub_owner:tenanthub_owner_dev_pw@localhost:5432/tenanthub?schema=public
         run: |
-          psql "$DATABASE_OWNER_URL" -f infrastructure/docker/postgres-init/01-roles.sql
+          PSQL_URL="${DATABASE_OWNER_URL%%\?*}"
+          psql "$PSQL_URL" -f infrastructure/docker/postgres-init/01-roles.sql
           pnpm --filter @tenanthub/database exec prisma db push --skip-generate
-          psql "$DATABASE_OWNER_URL" -f packages/database/src/rls.sql
+          psql "$PSQL_URL" -f packages/database/src/rls.sql
           pnpm --filter @tenanthub/database verify:rls
           pnpm --filter @tenanthub/database seed
       - name: Run Tenant Isolation & Concurrency Tests as tenanthub_app
