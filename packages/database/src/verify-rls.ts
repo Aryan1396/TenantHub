@@ -45,8 +45,14 @@ async function main() {
       policyMap.set(p.tablename, list);
     }
 
+    const CONTROL_PLANE_TABLES = new Set([
+      'provider_customer_mappings',
+      'support_access_grants',
+    ]);
+
     const errors: string[] = [];
     for (const { table_name } of tablesWithTenantId) {
+      if (CONTROL_PLANE_TABLES.has(table_name)) continue;
       if (!TENANT_TABLES.includes(table_name as (typeof TENANT_TABLES)[number])) {
         errors.push(`Table ${table_name} has tenant_id but is missing from TENANT_TABLES constant`);
       }
