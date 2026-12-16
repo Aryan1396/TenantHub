@@ -332,9 +332,10 @@ export class MembershipsService {
    */
   async acceptInvitation(actorUserId: string, actorEmail: string, rawToken: string) {
     const tokenHash = this.hashToken(rawToken);
-    const invLookup = await this.prisma.withGlobal((tx) =>
-      tx.tenantInvitation.findUnique({ where: { tokenHash } }),
-    );
+    const invLookup = await this.prisma.withGlobal(async (tx) => {
+      await tx.$executeRaw`SELECT set_config('app.invite_token_hash', ${tokenHash}, true)`;
+      return tx.tenantInvitation.findUnique({ where: { tokenHash } });
+    });
 
     if (!invLookup) {
       throw new DomainException(

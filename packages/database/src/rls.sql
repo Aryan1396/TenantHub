@@ -72,3 +72,13 @@ CREATE POLICY auth_bootstrap_membership_read ON tenant_memberships
   USING (
     user_id = NULLIF(current_setting('app.auth_user_id', true), '')::uuid
   );
+
+-- Narrowly allow tenanthub_app to look up a single invitation by exact token_hash during acceptance
+DROP POLICY IF EXISTS invite_token_lookup ON tenant_invitations;
+CREATE POLICY invite_token_lookup ON tenant_invitations
+  AS PERMISSIVE
+  FOR SELECT
+  TO tenanthub_app
+  USING (
+    token_hash = NULLIF(current_setting('app.invite_token_hash', true), '')
+  );

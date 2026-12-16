@@ -13,6 +13,7 @@
     "lint": "turbo run lint",
     "typecheck": "turbo run typecheck",
     "test": "turbo run test",
+    "test:integration": "pnpm --filter @tenanthub/api exec vitest run --root ../.. tests/tenant-isolation/rls-isolation.test.ts tests/concurrency/quota-race.test.ts",
     "format": "prettier --write \"**/*.{ts,tsx,js,jsx,json,md,yml,yaml}\"",
     "format:check": "prettier --check \"**/*.{ts,tsx,js,jsx,json,md,yml,yaml}\"",
     "db:migrate": "pnpm --filter @tenanthub/database migrate:deploy",
